@@ -1,17 +1,47 @@
 .page {
-   min-height: 100vh;
-   padding: 120px 8% 80px;
-   color: #f5eeee;
+  min-height: 100vh;
+  padding: 120px 8% 80px;
+  color: #f5eeee;
 }
 
 .container {
-   max-width: 1250px;
-   margin: 0 auto;
+  max-width: 1250px;
+  margin: 0 auto;
 }
 
 .content {
-   display: grid;
-   grid-template-columns: 1fr 1fr;
-   align-items: center;
-   gap: 70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  .page {
+    padding: 100px 5% 60px;
+  }
+
+  .content {
+    gap: 40px;
+  }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 700px) {
+  .page {
+    padding: 90px 16px 50px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* ===== Small phone ===== */
+@media (max-width: 360px) {
+  .page {
+    padding: 80px 12px 40px;
+  }
 }

@@ -1,62 +1,147 @@
 .section {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 60px;
-padding: 100px 60px;
-min-height: calc(80vh - 20px);
-overflow: hidden;
-position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 120px 60px 80px;
+  min-height: calc(100vh - 70px);
+  overflow: hidden;
+  position: relative;
 }
 
 .textBlock {
-max-width: 1000px;
+  max-width: 1000px;
+  width: 100%;
 }
 
 .title {
-color: var(--color-text);
-font-size: 56px;
-font-weight: 800;
-letter-spacing: 2px;
-line-height: 1.1;
-margin-bottom: 25px;
-text-transform: uppercase;
+  color: var(--color-text);
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  word-wrap: break-word;
 }
-
 
 .description {
-   color: var(--color-text);
-   font-size: 20px;
-   line-height: 1.5;
-   margin-bottom: 40px;
+  color: var(--color-text);
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 40px;
 }
 
-.title,.description,.button{
-opacity: 0; 
-animation: riseUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; 
+.title,
+.description {
+  opacity: 0;
+  animation: riseUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .buttonsRow {
-   display: flex;
-   flex-direction: row;
-   align-items: center;
-   gap: 20px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
-@keyframes riseUp{
-   from{
-      opacity: 0;
-      transform: translateY(30px);
-   }
-   to{
-      opacity: 1;
-      transform: translateY(0);
-   }
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-
 
 .visualBlock {
-display: flex;
-align-items: center;
-justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 1024px) {
+  .section {
+    padding: 110px 40px 60px;
+    gap: 40px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .description {
+    font-size: 18px;
+  }
+}
+
+/* ===== Tablet portrait / large phone ===== */
+@media (max-width: 768px) {
+  .section {
+    flex-direction: column;
+    padding: 100px 24px 50px;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .textBlock {
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  .description {
+    font-size: 17px;
+    margin-bottom: 30px;
+  }
+
+  .buttonsRow {
+    justify-content: center;
+  }
+
+  .visualBlock {
+    display: none;
+  }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 480px) {
+  .section {
+    padding: 90px 16px 40px;
+  }
+
+  .title {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+
+  .description {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .buttonsRow {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+}
+
+/* ===== Small phone (320px+) ===== */
+@media (max-width: 360px) {
+  .title {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
 }
