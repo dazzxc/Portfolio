@@ -8,8 +8,12 @@ const MainSection = ({ title, description, buttonText,buttonTextAbout}) => {
          <h1 className={styles.title}>{title}</h1>
          <p className={styles.description}>{description}</p>
          <div className={styles.buttonsRow}>
-           <Button buttonText={buttonText} />
-           <Button buttonText={buttonTextAbout} />
+           <Button 
+            link="#Contacts"
+            buttonText={buttonText} />
+           <Button 
+           link="#AboutMe"
+           buttonText={buttonTextAbout} />
          </div>
        </div>
        <div className={styles.visualBlock}></div>

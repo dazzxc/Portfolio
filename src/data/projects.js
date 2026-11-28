@@ -34,4 +34,14 @@ export const projects = [
     technologies: ["HTML", "JS", "CSS"],
     link: "https://github.com/dazzxc/Harry-potter-site",
   },
+  {
+    id: 4,
+    title: "Compatibility service",
+    text: "Scaner for JSON, CSV,XLXS,DB",
+    description:
+      "A website that reads files and identifies gaps and inconsistencies.",
+    img: Practic,
+    technologies: ["React", "JS", "CSS modules","Python","FaspAPI"],
+    link: "https://github.com/dazzxc/Practic5",
+  },
 ];
