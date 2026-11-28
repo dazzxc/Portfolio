@@ -19,11 +19,16 @@
   --color-form: rgba(239, 248, 255, 0.05);
 }
 
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
 }
 
 body {
@@ -36,8 +41,18 @@ body {
       rgba(255, 0, 85, 0.15),
       transparent 45%),
     var(--color-void);
+  color: var(--color-text);
+  min-width: 320px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-html {
-  scroll-behavior: smooth;
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Global section spacing safety */
+section {
+  width: 100%;
 }

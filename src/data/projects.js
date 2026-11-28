@@ -1,7 +1,7 @@
 import elzhur from "../assets/elzhur.png";
 import harryPotter from "../assets/harry-potter.png";
 import portfolio from "../assets/portfolio.png";
-import eva from "../assets/eva.png";
+import Practic from "../assets/Practic.png"
 
 export const projects = [
   {
