@@ -86,7 +86,7 @@ function Form() {
             <textarea
               className={styles.area}
               id="textArea"
-              name="textarea"
+              name="message"
               placeholder="Ask a question"
               rows="3"
               required
@@ -108,7 +108,7 @@ function Form() {
 
           <div className={styles.submitButton}>
             <Button
-              buttonText={isSending ? "Отправка..." : "Отправить"}
+              buttonText={isSending ? "Sending..." : "Send"}
               type="submit"
               disabled={isSending}
             />
