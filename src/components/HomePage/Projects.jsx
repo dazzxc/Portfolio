@@ -2,13 +2,22 @@ import styles from "./Projects.module.css";
 import { projects } from "../../data/projects.js";
 import Button from "../Button.jsx";
 
-const Card = ({ id, title, text, img, link }) => {
+const Card = ({ id, title, text, img, technologies }) => {
   return (
     <article className={styles.card}>
       <img className={styles.image} src={img} alt={title} />
       <div className={styles.content}>
         <h3>{title}</h3>
         <p>{text}</p>
+        {technologies?.length > 0 && (
+          <div className={styles.tags}>
+            {technologies.map((tech) => (
+              <span key={tech} className={styles.tag}>
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
         <Button buttonText="View Project" to={`/projects/${id}`} />
       </div>
     </article>
@@ -27,7 +36,7 @@ const Projects = () => {
             title={project.title}
             text={project.text}
             img={project.img}
-            link={project.link}
+            technologies={project.technologies}
           />
         ))}
       </div>

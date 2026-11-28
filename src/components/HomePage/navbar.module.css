@@ -17,6 +17,12 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  z-index: 1002;
+}
+
+.navbarLogo a {
+  display: flex;
+  align-items: center;
 }
 
 .logo {
@@ -26,6 +32,7 @@
   object-fit: contain;
 }
 
+/* ===== Desktop menu ===== */
 .navbarMenu {
   list-style: none;
   display: flex;
@@ -37,7 +44,8 @@
   padding: 0;
 }
 
-.navbarMenu li a {
+.navbarMenu li a,
+.mobileMenu li a {
   color: var(--color-text);
   text-decoration: none;
   font-size: 16px;
@@ -47,22 +55,63 @@
   white-space: nowrap;
 }
 
-.navbarMenu li a:hover {
+.navbarMenu li a:hover,
+.mobileMenu li a:hover {
   color: var(--color-primary);
 }
 
-.navbarMenu li a.active {
+.navbarMenu li a.active,
+.mobileMenu li a.active {
   color: var(--color-primary);
 }
 
-.navbarRight {
-  display: flex;
-  align-items: center;
+/* ===== Burger (скрыт на десктопе) ===== */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
 }
 
-.navbarSpacer {
-  width: 48px;
-  flex-shrink: 0;
+.burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+  transform-origin: center;
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background: var(--color-primary);
+}
+
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+  background: var(--color-primary);
+}
+
+/* ===== Mobile menu panel ===== */
+.mobileOverlay {
+  display: none;
+}
+
+.mobileMenu {
+  display: none;
 }
 
 /* ===== Tablet ===== */
@@ -83,54 +132,82 @@
     width: 40px;
     max-height: 40px;
   }
-
-  .navbarSpacer {
-    width: 40px;
-  }
 }
 
-/* ===== Phone ===== */
-@media (max-width: 600px) {
+/* ===== Phone — burger mode ===== */
+@media (max-width: 768px) {
   .navbar {
     height: 56px;
-    padding: 0 12px;
+    padding: 0 16px;
   }
 
   .navbarMenu {
-    gap: 10px;
-    position: static;
-    transform: none;
-    left: auto;
-    flex: 1;
-    justify-content: center;
-  }
-
-  .navbarMenu li a {
-    font-size: 11px;
-  }
-
-  .logo {
-    width: 32px;
-    max-height: 32px;
-  }
-
-  .navbarSpacer {
     display: none;
   }
-}
 
-/* ===== Small phone ===== */
-@media (max-width: 380px) {
-  .navbarMenu {
-    gap: 6px;
-  }
-
-  .navbarMenu li a {
-    font-size: 10px;
+  .burger {
+    display: flex;
   }
 
   .logo {
-    width: 28px;
-    max-height: 28px;
+    width: 36px;
+    max-height: 36px;
+  }
+
+  .mobileOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 3, 3, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+  }
+
+  .mobileOverlayVisible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 80px 24px 40px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(280px, 80vw);
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(13, 3, 3, 0.95);
+    border-left: 1px solid rgba(255, 0, 85, 0.35);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1001;
+  }
+
+  .mobileMenuOpen {
+    transform: translateX(0);
+  }
+
+  .mobileMenu li a {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 8px 0;
+  }
+
+  .mobileMenu li a.active {
+    color: var(--color-primary);
+    text-shadow: 0 0 12px rgba(255, 0, 85, 0.45);
   }
 }

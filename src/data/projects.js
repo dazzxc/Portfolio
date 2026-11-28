@@ -41,7 +41,7 @@ export const projects = [
     description:
       "A website that reads files and identifies gaps and inconsistencies.",
     img: Practic,
-    technologies: ["React", "JS", "CSS modules","Python","FaspAPI"],
+    technologies: ["React", "JS", "CSS modules","Python","FastAPI"],
     link: "https://github.com/dazzxc/Practic5",
   },
 ];
