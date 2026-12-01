@@ -7,7 +7,7 @@ import { LanguageProvider } from "./lang/LanguageContext";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter basename="/">
+    <BrowserRouter basename="/Portfolio">
     <LanguageProvider>
     <App />
     </LanguageProvider>
