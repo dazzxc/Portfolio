@@ -22,6 +22,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
+  align-items: stretch;
 }
 
 
@@ -66,6 +67,16 @@
   flex-grow: 1;
 }
 
+.buttonWrapper {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.buttonWrapper > div {
+  display: flex;
+  justify-content: flex-start;
+}
+
 .content h3 {
   color: var(--color-neon);
   font-size: 24px;
@@ -78,11 +89,6 @@
   font-size: 16px;
   line-height: 1.5;
   margin: 0 0 20px 0;
-}
-
-.content button,
-.content a {
-  margin-top: auto;
 }
 
 /* ===== Tags ===== */
@@ -105,11 +111,48 @@
   white-space: nowrap;
 }
 
+.dots {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 0 16px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(239, 248, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, width 0.25s ease;
+}
+
+.dotActive {
+  background: var(--color-lime);
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(187, 239, 31, 0.5);
+}
+
 /* ===== Tablet ===== */
 @media (max-width: 1024px) {
   .cards {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+  }
+
+  .card:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 420px;
+    justify-self: center;
+    width: 100%;
   }
 
   .container h2 {
@@ -131,14 +174,44 @@
   }
 
   .cards {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 0 16px;
-    max-width: 420px;
+    display: flex;
+    grid-template-columns: none;
+    gap: 16px;
+    max-width: none;
+    margin: 0;
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 min(85vw, 320px);
+    width: min(85vw, 320px);
+    scroll-snap-align: center;
+  }
+
+  .card:last-child,
+  .card:last-child:nth-child(2n + 1),
+  .card:last-child:nth-child(3n + 1),
+  .card:last-child:nth-child(odd) {
+    grid-column: auto;
+    max-width: none;
+    justify-self: auto;
+    width: min(85vw, 320px);
+  }
+
+  .dots {
+    display: flex;
   }
 
   .image {
-    height: 200px;
+    height: 180px;
   }
 
   .content {
@@ -146,11 +219,16 @@
   }
 
   .content h3 {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .content p {
     font-size: 14px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
   }
 }
 
@@ -161,14 +239,19 @@
   }
 
   .cards {
-    padding: 0 12px;
+    padding: 0 12px 10px;
+  }
+
+  .card {
+    flex: 0 0 min(88vw, 300px);
+    width: min(88vw, 300px);
   }
 
   .image {
-    height: 170px;
+    height: 160px;
   }
 
   .content h3 {
-    font-size: 18px;
+    font-size: 16px;
   }
 }

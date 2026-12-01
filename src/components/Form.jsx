@@ -2,11 +2,13 @@ import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import styles from "./Form.module.css";
 import Button from "./Button.jsx";
+import { useLang } from "../lang/LanguageContext";
 
 function Form() {
   const formRef = useRef();
   const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState(null);
+  const { t, lang } = useLang();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -23,31 +25,43 @@ function Form() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
-      alert("Wrong Email");
+      alert(lang === "ru" ? "Неверный email" : "Wrong Email");
       return;
     }
+
     setIsSending(true);
     setStatus(null);
-    emailjs.sendForm(
+
+    emailjs
+      .sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       )
       .then(
         () => {
-          setStatus({ type: "success", text: "Message sent succes!" });
-          form.reset(); 
+          setStatus({
+            type: "success",
+            text:
+              lang === "ru"
+                ? "Сообщение отправлено!"
+                : "Message sent successfully!",
+          });
+          form.reset();
           setIsSending(false);
         },
         (error) => {
           console.error("Error EmailJS:", error);
           setStatus({
             type: "error",
-            text: "Send Error.Try Later!",
+            text:
+              lang === "ru"
+                ? "Ошибка отправки. Попробуйте позже!"
+                : "Send error. Try later!",
           });
           setIsSending(false);
-        },
+        }
       );
   };
 
@@ -55,39 +69,39 @@ function Form() {
     <div className={styles.containerForm}>
       <form className={styles.form} ref={formRef} onSubmit={handleSubmit}>
         <div className={styles.field}>
-          <label>ASK YOUR QUESTION</label>
+          <label>{t.contacts.formTitle}</label>
 
           <label htmlFor="name">
-            Your Name
+            {t.contacts.name}
             <input
               className={styles.name}
               id="name"
               name="name"
               type="text"
-              placeholder="Write your name"
+              placeholder={t.contacts.name}
               required
             />
           </label>
 
           <label htmlFor="email">
-            Your Email
+            {t.contacts.email}
             <input
               className={styles.email}
               id="email"
               name="email"
               type="email"
-              placeholder="Write your email"
+              placeholder={t.contacts.email}
               required
             />
           </label>
 
           <label htmlFor="textArea">
-            Write your question
+            {t.contacts.message}
             <textarea
               className={styles.area}
               id="textArea"
               name="message"
-              placeholder="Ask a question"
+              placeholder={t.contacts.message}
               rows="3"
               required
             />
@@ -108,7 +122,13 @@ function Form() {
 
           <div className={styles.submitButton}>
             <Button
-              buttonText={isSending ? "Sending..." : "Send"}
+              buttonText={
+                isSending
+                  ? lang === "ru"
+                    ? "Отправка..."
+                    : "Sending..."
+                  : t.contacts.send
+              }
               type="submit"
               disabled={isSending}
             />
